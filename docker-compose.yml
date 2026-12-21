@@ -1,0 +1,37 @@
+
+services:
+    node-app:
+        container_name: Node-App
+        build: ./backend
+        env_file:
+            - ./.env
+        ports:
+            - ${BACK_LOCAL_PORT}:${BACK_PORT}
+        volumes:
+            - ./backend:/app
+            - /app/node_modules
+        depends_on:
+            mysql-db:
+                condition: service_healthy
+        restart: on-failure
+    
+    mysql-db:
+        container_name: MySQL-DB
+        image: mysql:9.7
+        environment:
+            - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+            - MYSQL_DATABASE=${DB_NAME}
+        volumes:
+            - db_data:/var/lib/mysql
+        ports:
+            - ${DB_LOCAL_PORT}:${DB_PORT}
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+            interval: 5s
+            timeout: 10s
+            retries: 5
+            start_period: 60s
+        restart: on-failure
+
+volumes:
+    db_data:
