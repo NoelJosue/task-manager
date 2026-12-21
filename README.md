@@ -16,7 +16,7 @@ This project is containerized with Docker, so you can run it easily using Docker
 1. Clone the repository
 
     ```bash
-    git clone https://github.com/NoelJosue/task-manager/
+    git clone https://github.com/NoelJosue/task-manager.git
     cd task-manager
     ```
 

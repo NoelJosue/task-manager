@@ -1,7 +1,8 @@
 import sequelize from 'sequelize';
 import db from '../database/connection.js';
+import ProjectModel from './project.model.js';
 
-const AuthModel = db.define('users', {
+const UserModel = db.define('users', {
     id: {
         type: sequelize.INTEGER,
         autoIncrement: true,
@@ -15,6 +16,7 @@ const AuthModel = db.define('users', {
     email: {
         type: sequelize.STRING,
         allowNull: false,
+        unique: true,
     },
     password: {
         type: sequelize.STRING,
@@ -22,4 +24,14 @@ const AuthModel = db.define('users', {
     },
 });
 
-export default AuthModel;
+UserModel.hasMany(ProjectModel, {
+    foreignKey: 'ownerId',
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE',
+});
+
+ProjectModel.belongsTo(UserModel, {
+    foreignKey: 'ownerId',
+});
+
+export default UserModel;

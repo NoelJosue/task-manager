@@ -1,30 +1,30 @@
 /**
- * @file    auth.routes.js
+ * @file    users.routes.js
  * @brief   Define the HTTP authentication routes.
  * @details This module configures an Express router to expose registration 
  *          and login endpoints. Requests are delegated to the corresponding
- *          methods in AuthController.
+ *          methods in UserController.
  */
 import express from 'express';
 
-import AuthController from '../controllers/auth.controller.js';
+import UserController from '../controllers/user.controller.js';
 
 const router = express.Router();
 
 /**
  * @brief   Register a new user.
  * @details It exposes the HTTP POST /register route and delegates 
- *          processing to AuthController.sign_up.
- * @see     AuthController.sign_up
+ *          processing to UserController.sign_up.
+ * @see     UserController.sign_up
  */
-router.post('/register', AuthController.sign_up);
+router.post('/register', UserController.sign_up);
 
 /**
  * @brief   Initiate a user session.
  * @details It exposes the HTTP POST /login route and delegates 
- *          processing to AuthController.sign_in.
- * @see     AuthController.sign_in
+ *          processing to UserController.sign_in.
+ * @see     UserController.sign_in
  */
-router.post('/login', AuthController.sign_in);
+router.post('/login', UserController.sign_in);
 
 export default router;
