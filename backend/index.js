@@ -1,26 +1,24 @@
 import express from 'express';
+import cors from 'cors';
 
-import users_routes from './src/routes/users.routes.js';
-import db from './src/database/connection.js';
+import user_route from './src/routes/user.route.js';
+import database from './src/models/index.model.js';
 
 const PORT = process.env.BACK_PORT || 5000;
 const app = express();
 
+app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+app.use(cors());
 
-app.use('/auth', users_routes);
+app.use('/auth', user_route);
 
-async function database() {
-    try {
-        await db.sync();
-        console.log('Connected to database');
-    } catch (error) {
-        console.log('An error has been ocurred');
-        console.log(error);
-    }
+try {
+    await database();
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+} catch (error) {
+    console.log('An error has been ocurred');
+    console.error(error);
 }
-
-app.listen(PORT, () => {
-    database();
-    console.log(`Server is running on http://localhost:${PORT}`);
-});

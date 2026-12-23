@@ -1,6 +1,5 @@
 import sequelize from 'sequelize';
 import db from '../database/connection.js';
-import ProjectModel from './project.model.js';
 
 const UserModel = db.define('users', {
     id: {
@@ -9,29 +8,22 @@ const UserModel = db.define('users', {
         primaryKey: true,
         allowNull: false,
     },
+    username: {
+        type: sequelize.STRING,
+        allowNull: false,
+        unique: true,
+    },
     name: {
         type: sequelize.STRING,
         allowNull: false,
     },
-    email: {
-        type: sequelize.STRING,
-        allowNull: false,
-        unique: true,
+    surname: {
+        type: sequelize.STRING
     },
     password: {
         type: sequelize.STRING,
         allowNull: false,
     },
-});
-
-UserModel.hasMany(ProjectModel, {
-    foreignKey: 'ownerId',
-    onDelete: 'CASCADE',
-    onUpdate: 'CASCADE',
-});
-
-ProjectModel.belongsTo(UserModel, {
-    foreignKey: 'ownerId',
 });
 
 export default UserModel;

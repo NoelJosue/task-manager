@@ -1,5 +1,5 @@
 /**
- * @file    users.routes.js
+ * @file    user.route.js
  * @brief   Define the HTTP authentication routes.
  * @details This module configures an Express router to expose registration 
  *          and login endpoints. Requests are delegated to the corresponding
