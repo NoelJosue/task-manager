@@ -5,7 +5,7 @@ class DB {
         const db = {
             user: process.env.DB_USER,
             host: process.env.DB_HOST,
-            post: process.env.DB_PORT,
+            port: process.env.DB_PORT,
             database: process.env.DB_NAME,
             password: process.env.DB_PASSWORD
         }

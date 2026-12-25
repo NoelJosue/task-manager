@@ -1,5 +1,16 @@
 
 services:
+    react-app:
+        container_name: React-App
+        build: ./frontend
+        ports:
+            - ${FRONT_LOCAL_PORT}:${FRONT_PORT}
+        volumes:
+            - ./frontend:/app
+            - /app/node_modules
+        depends_on:
+            - node-app
+    
     node-app:
         container_name: Node-App
         build: ./backend
